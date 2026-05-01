@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangkap Gambar Kita | Studio Self-Photo Premium Kepala Batas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pop-yellow: #FFEF00;
+            --pop-pink: #FF007A;
+            --pop-blue: #00E5FF;
+            --pop-black: #050505;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--pop-black);
+            color: white;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-pop {
+            font-family: 'Unbounded', sans-serif;
+        }
+        .bg-pop-yellow { background-color: var(--pop-yellow); }
+        .text-pop-yellow { color: var(--pop-yellow); }
+        .bg-pop-pink { background-color: var(--pop-pink); }
+        .bg-pop-blue { background-color: var(--pop-blue); }
+        
+        .neo-brutalism {
+            border: 4px solid var(--pop-black);
+            box-shadow: 8px 8px 0px var(--pop-black);
+            transition: all 0.2s ease;
+        }
+        
+        .page-content { display: none; }
+        .page-active { display: block; }
+
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--pop-pink);
+            color: white;
+            padding: 12px 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-top: 4px solid black;
+            border-bottom: 4px solid black;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .faq-item {
+            border: 4px solid black;
+            margin-bottom: 1rem;
+            background: white;
+            color: black;
+        }
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 900;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-bottom: 1.5rem;
+        }
+
+        .coming-soon-badge {
+            background: black;
+            color: white;
+            padding: 2px 8px;
+            font-size: 0.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 2px solid white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bar Menu Navigasi -->
+    <nav class="fixed top-0 w-full z-50 p-4 md:p-6">
+        <div class="container mx-auto flex justify-between items-center bg-white neo-brutalism p-3 md:p-4 rounded-none text-black">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+                <div class="bg-pop-pink text-white p-2 border-2 border-black">
+                    <i class="fas fa-camera text-xl"></i>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="text-xl font-black tracking-tighter uppercase">TANGKAP.GAMBAR</span>
+                    <span class="text-[10px] font-bold tracking-widest text-pop-pink italic">EST. 2024</span>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-1 font-black uppercase text-xs">
+                <button onclick="showPage('home')" class="px-4 py-2 hover:bg-pop-yellow border-2 border-transparent hover:border-black">Utama</button>
+                <button onclick="showPage('selfphoto')" class="px-4 py-2 hover:bg-pop-pink hover:text-white border-2 border-transparent hover:border-black">Pakej Studio</button>
+                <button onclick="showPage('live')" class="px-4 py-2 hover:bg-pop-blue border-2 border-transparent hover:border-black">Live Studio</button>
+                <button onclick="showPage('about')" class="px-4 py-2 hover:bg-black hover:text-white border-2 border-transparent hover:border-black">Sistem</button>
+                <button onclick="showPage('faq')" class="px-4 py-2 hover:bg-pop-yellow border-2 border-transparent hover:border-black">FAQ</button>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden md:block bg-gray-200 text-gray-500 px-6 py-2 border-4 border-gray-400 font-black uppercase text-xs cursor-not-allowed">
+                    Slot Belum Dibuka
+                </div>
+                <button class="lg:hidden text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden lg:hidden mt-2 bg-white border-4 border-black p-4 text-black font-black uppercase text-sm space-y-4">
+            <button onclick="showPage('home'); toggleMobileMenu()" class="block w-full text-left">Utama</button>
+            <button onclick="showPage('selfphoto'); toggleMobileMenu()" class="block w-full text-left">Pakej Studio</button>
+            <button onclick="showPage('live'); toggleMobileMenu()" class="block w-full text-left">Live Studio</button>
+            <button onclick="showPage('about'); toggleMobileMenu()" class="block w-full text-left">Sistem</button>
+            <button onclick="showPage('faq'); toggleMobileMenu()" class="block w-full text-left">FAQ</button>
+        </div>
+    </nav>
+
+    <!-- Marquee -->
+    <div class="fixed bottom-0 w-full z-40 marquee">
+        <div class="marquee-content">
+            • PEMBUKAAN RASMI TIDAK LAMA LAGI • NANTIKAN KEAJAIBAN DI KEPALA BATAS • STUDIO SELF-PHOTO TANPA KRU PERTAMA DI UTARA • PRIVASI MUTLAK • KUALITI PREMIUM •
+        </div>
+    </div>
+
+    <!-- LAMAN: UTAMA -->
+    <main id="page-home" class="page-content page-active pt-32 pb-40">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-32">
+                <div class="relative">
+                    <div class="inline-block bg-pop-pink text-white px-4 py-1 border-2 border-black font-black text-xs mb-6 -rotate-2">
+                        PENGALAMAN FOTOGRAFI REVOLUSIONER
+                    </div>
+                    <h1 class="text-6xl md:text-8xl font-black leading-none uppercase mb-8">
+                        DEFINISI<br>SENI<br><span class="text-pop-yellow italic underline">KENDIRI.</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 font-bold mb-10 max-w-lg leading-tight">
+                        Platform fotografi layan diri yang menggabungkan teknologi DSLR profesional dengan privasi total. Sesuai untuk mereka yang ingin berkarya tanpa tekanan jurugambar.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="showPage('selfphoto')" class="bg-pop-pink px-10 py-5 border-4 border-black text-white font-black uppercase neo-brutalism text-lg hover:bg-pop-black">Lihat Pakej</button>
+                        <div class="bg-gray-700 px-10 py-5 border-4 border-black text-gray-400 font-black uppercase text-lg italic">
+                            Tempahan Belum Dibuka
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="neo-brutalism bg-pop-yellow aspect-[4/5] w-full rotate-2 overflow-hidden border-4 border-black">
+                        <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover grayscale" alt="[Imej Kamera Profesional]">
+                    </div>
+                    <div class="absolute -top-10 -right-4 bg-pop-blue text-black p-6 border-4 border-black font-black uppercase rotate-6 text-xl">
+                        COMMING<br>SOON!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LAMAN: PAKEJ STUDIO -->
+    <main id="page-selfphoto" class="page-content pt-32 pb-40">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-6xl md:text-8xl font-black uppercase italic leading-none">
+                    STRUKTUR <span class="text-pop-pink underline">PAKEJ</span>
+                </h2>
+                <p class="mt-6 font-black text-gray-400 uppercase tracking-widest">Kualiti Tinggi, Harga Mampu Milik (Akan Datang)</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Solo -->
+                <div class="bg-white p-8 text-black border-4 border-black neo-brutalism flex flex-col h-full opacity-80">
+                    <div class="flex justify-between items-start mb-8">
+                        <h3 class="text-4xl font-black uppercase leading-none">INDIVIDU</h3>
+                        <span class="coming-soon-badge">Soon</span>
+                    </div>
+                    <div class="text-5xl font-black mb-8 text-gray-400 italic">COMING SOON</div>
+                    <ul class="space-y-4 font-bold text-sm mb-10 flex-grow uppercase">
+                        <li><i class="fas fa-camera mr-3"></i> 15 Minit Rakaman</li>
+                        <li><i class="fas fa-user mr-3"></i> Slot Individu</li>
+                        <li><i class="fas fa-file-image mr-3"></i> 5 Softcopy Pilihan</li>
+                    </ul>
+                    <button disabled class="bg-gray-300 text-gray-500 w-full py-5 font-black uppercase text-xl border-4 border-gray-400 cursor-not-allowed">Akan Datang</button>
+                </div>
+
+                <!-- Duo -->
+                <div class="bg-pop-yellow p-8 text-black border-4 border-black neo-brutalism flex flex-col h-full lg:-mt-6">
+                    <div class="flex justify-between items-start mb-8">
+                        <h3 class="text-4xl font-black uppercase leading-none">PARE<br>DUO</h3>
+                        <span class="coming-soon-badge">Soon</span>
+                    </div>
+                    <div class="text-5xl font-black mb-8 italic">COMING SOON</div>
+                    <ul class="space-y-4 font-bold text-sm mb-10 flex-grow uppercase">
+                        <li><i class="fas fa-camera mr-3"></i> 20 Minit Rakaman</li>
+                        <li><i class="fas fa-users mr-3"></i> Slot 2 Orang</li>
+                        <li><i class="fas fa-cloud-download-alt mr-3"></i> Semua Softcopy</li>
+                        <li><i class="fas fa-print mr-3"></i> 2 Cetakan 4R Premium</li>
+                    </ul>
+                    <button disabled class="bg-gray-300 text-gray-500 w-full py-5 font-black uppercase text-xl border-4 border-gray-400 cursor-not-allowed">Akan Datang</button>
+                </div>
+
+                <!-- Squad -->
+                <div class="bg-white p-8 text-black border-4 border-black neo-brutalism flex flex-col h-full opacity-80">
+                    <div class="flex justify-between items-start mb-8">
+                        <h3 class="text-4xl font-black uppercase leading-none">SKUAD<br>KOMBO</h3>
+                        <span class="coming-soon-badge">Soon</span>
+                    </div>
+                    <div class="text-5xl font-black mb-8 text-gray-400 italic">COMING SOON</div>
+                    <ul class="space-y-4 font-bold text-sm mb-10 flex-grow uppercase">
+                        <li><i class="fas fa-camera mr-3"></i> 30 Minit Rakaman</li>
+                        <li><i class="fas fa-users-cog mr-3"></i> Maksima 6 Orang</li>
+                        <li><i class="fas fa-video mr-3"></i> Video Timelapse Percuma</li>
+                        <li><i class="fas fa-print mr-3"></i> 4 Cetakan 4R Premium</li>
+                    </ul>
+                    <button disabled class="bg-gray-300 text-gray-500 w-full py-5 font-black uppercase text-xl border-4 border-gray-400 cursor-not-allowed">Akan Datang</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LAMAN: LIVE STUDIO -->
+    <main id="page-live" class="page-content pt-32 pb-40">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-6xl md:text-8xl font-black uppercase italic leading-none mb-8">
+                        LIVE <span class="text-pop-blue underline">HUB</span>
+                    </h2>
+                    <p class="text-2xl font-bold text-pop-blue mb-6 uppercase italic">Infrastruktur Penyiaran Digital</p>
+                    <p class="text-gray-300 font-bold mb-8 text-lg leading-relaxed">
+                        Kami menyediakan ruang kerja khusus untuk pencipta kandungan dan hos e-dagang. Dilengkapi dengan pencahayaan sinematik dan sambungan internet berkelajuan tinggi untuk memastikan siaran langsung anda tanpa gangguan.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="p-4 border-2 border-white font-black text-xs uppercase italic">⚡ 500Mbps High-Speed Fiber</div>
+                        <div class="p-4 border-2 border-white font-black text-xs uppercase italic">💡 Pro Studio Lighting</div>
+                        <div class="p-4 border-2 border-white font-black text-xs uppercase italic">🎤 Soundproof Environment</div>
+                        <div class="p-4 border-2 border-white font-black text-xs uppercase italic">❄️ Climate Controlled</div>
+                    </div>
+                    <div class="bg-pop-blue text-black p-4 border-4 border-black font-black text-center uppercase">
+                        Harga Sewaan Akan Diumumkan Serta-merta
+                    </div>
+                </div>
+                <div class="neo-brutalism bg-pop-blue p-2 aspect-square">
+                    <img src="https://images.unsplash.com/photo-1598550476439-6847785fce6e?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover border-4 border-black" alt="[Ruang Live Profesional]">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LAMAN: SISTEM -->
+    <main id="page-about" class="page-content pt-32 pb-40">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-5xl md:text-7xl font-black uppercase mb-16 text-center italic leading-none">
+                ALIRAN <span class="text-pop-yellow">SISTEM.</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 mb-20">
+                <div class="bg-white text-black p-8 border-4 border-black neo-brutalism">
+                    <h4 class="text-2xl font-black uppercase mb-4 text-pop-pink">Perkakasan (Hardware)</h4>
+                    <p class="font-bold text-sm leading-relaxed text-gray-700">Kami menggunakan kamera Full-Frame DSLR yang disambungkan secara terus ke monitor paparan 32-inci untuk rujukan gaya anda secara masa nyata (real-time).</p>
+                </div>
+                <div class="bg-white text-black p-8 border-4 border-black neo-brutalism">
+                    <h4 class="text-2xl font-black uppercase mb-4 text-pop-blue">Automatik (Automation)</h4>
+                    <p class="font-bold text-sm leading-relaxed text-gray-700">Studio beroperasi tanpa kru fizikal. Segalanya dikawal melalui kod akses digital dan sistem pemicu (trigger) wayarles yang mudah digunakan.</p>
+                </div>
+            </div>
+
+            <div class="bg-pop-yellow text-black p-10 border-4 border-black neo-brutalism">
+                <h3 class="text-3xl font-black uppercase mb-6 italic underline">Terma & Syarat Utama</h3>
+                <ul class="space-y-4 font-bold text-sm list-disc pl-6">
+                    <li>Kapasiti bilik adalah terhad mengikut pakej yang dipilih bagi menjamin keselesaan.</li>
+                    <li>Sebarang kerosakan peralatan akibat kecuaian pengguna adalah di bawah tanggungjawab pelanggan.</li>
+                    <li>Pelanggan dinasihatkan hadir 10 minit awal; masa sesi bermula mengikut waktu tempahan digital.</li>
+                    <li>Semua hasil gambar adalah milik pelanggan sepenuhnya, kami tidak menyimpan salinan melebihi 7 hari.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- LAMAN: FAQ -->
+    <main id="page-faq" class="page-content pt-32 pb-40">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="text-5xl md:text-7xl font-black uppercase italic leading-none mb-16 text-center">
+                SOALAN <span class="text-pop-pink">LAZIM</span>
+            </h2>
+            
+            <div class="faq-container">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Adakah sesi ini benar-benar tanpa kru?</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Ya, privasi adalah keutamaan kami. Anda akan menerima kod akses untuk masuk ke studio. Namun, sistem bantuan kecemasan dan bantuan teknikal melalui WhatsApp sentiasa sedia membantu jika perlu.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Bagaimana cara untuk mendapatkan gambar?</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Selepas tamat sesi, sistem kami akan memproses fail anda dan menghantar pautan muat turun Google Drive secara automatik ke WhatsApp atau e-mel anda dalam masa 10 minit.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Bolehkan saya bawa props sendiri?</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Sudah tentu! Walaupun kami menyediakan pelbagai jenis props estetik, anda dialu-alukan untuk membawa barangan peribadi bagi menjadikan sesi penggambaran lebih bermakna.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white text-black py-20 border-t-8 border-black">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-black mb-4 uppercase italic">Tangkap Gambar Kita</h2>
+            <p class="font-bold text-gray-500 mb-8 uppercase text-sm italic">Destinasi Fotografi Kendiri #1 Kepala Batas</p>
+            <div class="flex justify-center gap-8 mb-12">
+                <i class="fab fa-tiktok text-3xl cursor-pointer hover:text-pop-pink"></i>
+                <i class="fab fa-instagram text-3xl cursor-pointer hover:text-pop-pink"></i>
+                <i class="fab fa-whatsapp text-3xl cursor-pointer hover:text-pop-pink"></i>
+            </div>
+            <p class="font-black uppercase text-[10px] tracking-widest">© 2024-2026 TANGKAP GAMBAR KITA • ALL RIGHTS RESERVED</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('page-active');
+            });
+            document.getElementById('page-' + pageId).classList.add('page-active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+            const icon = element.querySelector('i');
+            if(element.classList.contains('active')) {
+                icon.classList.replace('fa-plus', 'fa-minus');
+            } else {
+                icon.classList.replace('fa-minus', 'fa-plus');
+            }
+        }
+    </script>
+</body>
+</html>
